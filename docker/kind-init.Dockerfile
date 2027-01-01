@@ -5,8 +5,8 @@
 
 FROM alpine:3.20
 
-ARG KIND_VERSION=v0.24.0
-ARG KUBECTL_VERSION=v1.32.3
+ARG KIND_VERSION=v0.33.0
+ARG KUBECTL_VERSION=v1.37.0
 ARG TARGETARCH=amd64
 
 LABEL org.opencontainers.image.title="CKAD Simulator kind-init" \

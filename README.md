@@ -11,7 +11,7 @@ a live terminal on the right, and a real [kind](https://kind.sigs.k8s.io/) clust
 every `kubectl` you type — graded from the state you leave behind.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Kubernetes](https://img.shields.io/badge/kubernetes-v1.32-326ce5.svg)](https://kubernetes.io)
+[![Kubernetes](https://img.shields.io/badge/kubernetes-v1.37-326ce5.svg)](https://kubernetes.io)
 [![Docker](https://img.shields.io/badge/runs%20on-Docker-2496ed.svg)](https://docs.docker.com/get-docker/)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-3fb950.svg)](.github/CONTRIBUTING.md)
 
@@ -47,7 +47,7 @@ your own machine, as many times as you want.
 
 | | |
 |---|---|
-| **Real cluster** | A kind cluster (Kubernetes v1.32) in Docker. `kubectl`, `helm`, `vim`, `jq`, `yq`, `kubectx` and `kubens` are pre-installed in the exam shell. |
+| **Real cluster** | A kind cluster (Kubernetes v1.37) in Docker. `kubectl`, `helm`, `vim`, `jq`, `yq`, `kubectx` and `kubens` are pre-installed in the exam shell. |
 | **Exam-like UI** | Split question panel, xterm.js terminal, countdown timer, flag for review, notepad and an in-app docs tab. |
 | **203 graded tasks** | 2 timed mock exams (37 questions) and 10 practice modules (166 tasks). |
 | **Automatic scoring** | Review mode grades every criterion from live cluster state, the files you saved and your command history. |
@@ -202,6 +202,15 @@ git pull
 ./install.sh        # rebuilds the images and restarts the stack
 ```
 
+An existing cluster keeps the Kubernetes version it was created with. If `make cluster` shows
+an older version than the one above, recreate it (this deletes everything in the cluster):
+
+```bash
+make down
+docker rm -f ckad-simulator-control-plane
+./install.sh
+```
+
 **Uninstall everything:**
 
 ```bash
@@ -228,6 +237,9 @@ The installer detects this and stops before starting anything. Pick another port
 Follow the backend logs with `make logs`. On the first run, image pulls can take several
 minutes on a slow connection. Make sure Docker has at least 4 GB of memory
 (Docker Desktop → Settings → Resources).
+
+On Linux, the host must use cgroup v2 (`docker info` shows `Cgroup Version: 2`): the kubelet
+no longer starts on cgroup v1 by default since Kubernetes v1.35.
 </details>
 
 <details>
@@ -268,7 +280,7 @@ Browser (xterm.js)  ──WebSocket──▶  Node.js backend (node-pty)
                                             │
                                     bash + kubectl + helm
                                             │
-                                    kind cluster (Kubernetes v1.32)
+                                    kind cluster (Kubernetes v1.37)
 ```
 
 - **`kind-init`** is a one-shot container: it creates the cluster, writes the kubeconfig to a

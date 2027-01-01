@@ -20,7 +20,7 @@ CTR_NS=k8s.io
 
 # Kept deliberately small: the alpine-based images the exams lean on most.
 # Each entry costs disk in the node's containerd volume forever, so heavy
-# images used by one or two questions (full nginx, bitnami/kubectl) are left
+# images used by one or two questions (full nginx, alpine/kubectl) are left
 # to pull on demand — correctness does not depend on this list.
 IMAGES=(
   docker.io/library/busybox:1.36
