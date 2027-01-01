@@ -12,8 +12,8 @@ ARG NODE_IMAGE=node:22-bookworm-slim
 # without inheriting curl/git layers or the download scratch files.
 FROM ${NODE_IMAGE} AS tools
 
-ARG KUBECTL_VERSION=v1.32.3
-ARG HELM_VERSION=v3.17.0
+ARG KUBECTL_VERSION=v1.37.0
+ARG HELM_VERSION=v3.22.2
 ARG YQ_VERSION=v4.45.1
 ARG TARGETARCH=amd64
 

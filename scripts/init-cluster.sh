@@ -30,6 +30,14 @@ echo "Docker daemon: OK"
 
 if kind get clusters 2>/dev/null | grep -q "^${CLUSTER_NAME}$"; then
   echo "Cluster '${CLUSTER_NAME}' already exists, skipping creation."
+  # Upgrading the repo does not upgrade a cluster that is already there. Only
+  # warn: recreating it would delete whatever the user has in it.
+  WANT=$(sed -n 's|.*image: kindest/node:\(v[0-9.]*\).*|\1|p' /kind-config.yaml)
+  HAVE=$(docker exec "${CLUSTER_NAME}-control-plane" cat /kind/version 2>/dev/null || true)
+  if [ -n "${HAVE}" ] && [ "${HAVE}" != "${WANT}" ]; then
+    echo "WARN: cluster runs Kubernetes ${HAVE}, this release expects ${WANT}."
+    echo "      Recreate it: docker rm -f ${CLUSTER_NAME}-control-plane && ./install.sh"
+  fi
 else
   echo "Creating kind cluster (first run may take ~60s)..."
   kind create cluster \

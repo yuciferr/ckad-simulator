@@ -64,7 +64,7 @@
       "title": "API Deprecation Fix",
       "weight": 5,
       "context": "ssh ckad7913",
-      "body": "The manifest `/opt/course/p9/legacy-ingress.yaml` uses a deprecated/removed API version (`networking.k8s.io/v1beta1`) and no longer applies on Kubernetes v1.35.\n\nRewrite it to the current `networking.k8s.io/v1` Ingress schema (it targets Service `legacy-svc` port `80` for host `legacy.ckad.com` path `/`, `pathType: Prefix`, `ingressClassName: nginx`). Save the corrected file in place at `/opt/course/p9/legacy-ingress.yaml` and apply it into Namespace `exam-q9`."
+      "body": "The manifest `/opt/course/p9/legacy-ingress.yaml` uses a deprecated/removed API version (`networking.k8s.io/v1beta1`) and no longer applies on Kubernetes v1.37.\n\nRewrite it to the current `networking.k8s.io/v1` Ingress schema (it targets Service `legacy-svc` port `80` for host `legacy.ckad.com` path `/`, `pathType: Prefix`, `ingressClassName: nginx`). Save the corrected file in place at `/opt/course/p9/legacy-ingress.yaml` and apply it into Namespace `exam-q9`."
     },
     {
       "number": 10,
